@@ -1,3 +1,14 @@
+require('dotenv').config()
+const { Pool } = require('pg')
+
+const pool = new Pool({
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT,
+})
+
 const express = require('express')
 const bodyParser = require('body-parser')
 const app = express()
@@ -24,3 +35,6 @@ app.delete('/users/:id', db.deleteUser)
 app.listen(port, () => {
   console.log(`App running on port ${port}.`)
 })
+
+const cors = require('cors')
+app.use(cors())
